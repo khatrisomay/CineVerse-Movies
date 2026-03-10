@@ -1,0 +1,9 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": ["i-05e825c03ae84a31a"],
+  "Parameters": {
+    "commands": [
+      "sudo docker run --rm 240676009473.dkr.ecr.eu-north-1.amazonaws.com/cineverse-backend:latest sh -c 'ls -1 /app/uploads | head -n 5; echo COUNT=$(ls -1 /app/uploads | wc -l)'"
+    ]
+  }
+}

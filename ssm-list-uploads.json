@@ -1,0 +1,9 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": ["i-05e825c03ae84a31a"],
+  "Parameters": {
+    "commands": [
+      "ls -1 /opt/cineverse/uploads | head -n 5"
+    ]
+  }
+}

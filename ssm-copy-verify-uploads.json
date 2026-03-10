@@ -1,0 +1,10 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": ["i-05e825c03ae84a31a"],
+  "Parameters": {
+    "commands": [
+      "sudo docker run --rm -v /opt/cineverse/uploads:/target 240676009473.dkr.ecr.eu-north-1.amazonaws.com/cineverse-backend:latest sh -c 'cp -rv /app/uploads/. /target/ >/tmp/copy.log 2>&1 || true; ls -1 /target | head -n 5; echo COUNT=$(ls -1 /target | wc -l)'",
+      "sudo docker restart cineverse-backend"
+    ]
+  }
+}

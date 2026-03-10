@@ -1,0 +1,66 @@
+#!/bin/bash
+set -euxo pipefail
+
+apt-get update -y
+apt-get install -y docker.io awscli
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+mkdir -p /opt/cineverse/uploads
+
+if [ -n "${backend_env_file_base64}" ]; then
+  echo "${backend_env_file_base64}" | base64 -d > /opt/cineverse/backend.env
+else
+  touch /opt/cineverse/backend.env
+fi
+
+cat <<'SCRIPT' > /opt/cineverse/deploy.sh
+#!/bin/bash
+set -euxo pipefail
+
+AWS_REGION="${aws_region}"
+REGISTRY="${account_id}.dkr.ecr.${aws_region}.amazonaws.com"
+BACKEND_IMAGE="${backend_repo_url}:${image_tag}"
+FRONTEND_IMAGE="${frontend_repo_url}:${image_tag}"
+ADMIN_IMAGE="${admin_repo_url}:${image_tag}"
+
+aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$REGISTRY"
+
+docker pull "$BACKEND_IMAGE"
+docker pull "$FRONTEND_IMAGE"
+docker pull "$ADMIN_IMAGE"
+
+docker network create cineverse-net || true
+
+# Seed uploads volume from the backend image only on first deploy (empty volume).
+if [ -z "$(ls -A /opt/cineverse/uploads 2>/dev/null || true)" ]; then
+  seed_container="$(docker create "$BACKEND_IMAGE")"
+  docker cp "$seed_container:/app/uploads/." /opt/cineverse/uploads/ || true
+  docker rm -f "$seed_container" || true
+fi
+
+docker rm -f cineverse-backend cineverse-frontend cineverse-admin || true
+
+docker run -d --name cineverse-backend \
+  --restart unless-stopped \
+  --network cineverse-net \
+  -p 5000:5000 \
+  --env-file /opt/cineverse/backend.env \
+  -v /opt/cineverse/uploads:/app/uploads \
+  "$BACKEND_IMAGE"
+
+docker run -d --name cineverse-frontend \
+  --restart unless-stopped \
+  --network cineverse-net \
+  -p 5173:80 \
+  "$FRONTEND_IMAGE"
+
+docker run -d --name cineverse-admin \
+  --restart unless-stopped \
+  --network cineverse-net \
+  -p 5174:80 \
+  "$ADMIN_IMAGE"
+SCRIPT
+
+chmod +x /opt/cineverse/deploy.sh
+/opt/cineverse/deploy.sh

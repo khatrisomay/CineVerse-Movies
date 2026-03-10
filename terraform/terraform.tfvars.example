@@ -1,0 +1,16 @@
+project_name = "cineverse"
+aws_region   = "eu-north-1"
+instance_type = "t3.small"
+
+# Optional: existing key pair name if you want SSH access.
+# key_name = "cineverse"
+
+# Restrict in real usage (example: ["x.x.x.x/32"]).
+allowed_cidr_blocks = ["0.0.0.0/0"]
+
+# Change this per deploy if you want forced image refresh.
+image_tag = "latest"
+
+# Generate value from backend/.env:
+# PowerShell: [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((Get-Content .\backend\.env -Raw)))
+backend_env_file_base64 = "MONGODB_URL=mongodb+srv://somaykhatri14_db_user:s4gH99bverrKsZrL@cluster0.jbwwpps.mongodb.net/fitnessdb?appName=Cluster0,CLIENT_URL=http://localhost:5173"
