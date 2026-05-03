@@ -13,7 +13,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { loginStyles } from "../../assets/dummyStyles";
 
 // API base (points to /api/auth)
-const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000/api/auth`;
+const API_BASE = `${window.location.origin}/api/auth`;
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({

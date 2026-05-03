@@ -1,0 +1,6 @@
+{
+  "preference": "week",
+  "language": "en-US",
+  "limit": 10,
+  "timeout_seconds": 20
+}

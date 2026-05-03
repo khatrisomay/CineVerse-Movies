@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { releasesStyles } from "../../assets/dummyStyles";
 
-const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_BASE = window.location.origin;
 const PLACEHOLDER_IMG = "https://via.placeholder.com/400x600?text=No+Image";
 
 const normalizeApiBase = (base) => base.replace(/\/+$/, ""); // remove trailing slash

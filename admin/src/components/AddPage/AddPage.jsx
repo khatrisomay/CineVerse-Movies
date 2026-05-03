@@ -16,7 +16,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { addMoviePageStyles, addMoviePageCustomStyles } from "../../assets/dummyStyles";
 
-const API_HOST = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_HOST = window.location.origin;
 
 export default function AddMoviePage() {
   // form state

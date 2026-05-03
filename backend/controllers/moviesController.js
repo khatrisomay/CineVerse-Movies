@@ -4,15 +4,13 @@ import Movie from "../models/movieModel.js";
 import path from "path";
 import fs from "fs";
 
-const API_BASE = "http://localhost:5000";
-
 /* ---------------------- small helpers ---------------------- */
 const getUploadUrl = (val) => {
   if (!val) return null;
   if (typeof val === "string" && /^(https?:\/\/)/.test(val)) return val;
   const cleaned = String(val).replace(/^uploads\//, "");
   if (!cleaned) return null;
-  return `${API_BASE}/uploads/${cleaned}`;
+  return `/uploads/${cleaned}`;
 };
 
 const extractFilenameFromUrl = (u) => {

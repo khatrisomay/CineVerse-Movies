@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { trailersStyles, trailersCSS } from "../../assets/dummyStyles";
 
-const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_BASE = window.location.origin;
 const PLACEHOLDER_THUMB =
   "https://via.placeholder.com/800x450?text=No+Thumbnail";
   

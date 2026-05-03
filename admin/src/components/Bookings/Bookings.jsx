@@ -33,7 +33,7 @@ function getStoredToken() {
 }
 
 // API base — change with Vite env var if needed
-const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_BASE = window.location.origin;
 
 export default function Bookings() {
   const [selectedMovie, setSelectedMovie] = useState("");

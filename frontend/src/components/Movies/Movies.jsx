@@ -3,7 +3,7 @@ import { Tickets } from "lucide-react";
 import { Link } from "react-router-dom";
 import { moviesStyles } from "../../assets/dummyStyles";
 
-const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000`;
+const API_BASE = window.location.origin;
 const PLACEHOLDER = "https://via.placeholder.com/400x600?text=No+Poster";
 
 function getUploadUrl(maybe) {

@@ -18,7 +18,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { signUpStyles, signUpCSS } from "../../assets/dummyStyles";
 
 // Set API base to environment variable or fallback to localhost
-const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000/api/auth`;
+const API_BASE = `${window.location.origin}/api/auth`;
 
 const SignUpPage = () => {
   const [formData, setFormData] = useState({

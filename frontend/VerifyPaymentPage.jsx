@@ -34,7 +34,7 @@ const VerifyPaymentPage = () => {
       try {
         setStatusMsg("Confirming payment with server...");
 
-        const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000`;
+        const API_BASE = window.location.origin;
         const res = await axios.get(
           `${API_BASE}/api/bookings/confirm-payment`,
           {
